@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flexbox Playground</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        :root {
+            color-scheme: light;
+            font-family: Inter, "Segoe UI", Arial, sans-serif;
+            color: #172033;
+            background: #f4f7fb;
+        }
+
+        body {
+            margin: 0;
+            line-height: 1.55;
+        }
+
+        button,
+        select,
+        input {
+            font: inherit;
+        }
+
+        .hero {
+            padding: 2.5rem max(1rem, calc((100% - 1200px) / 2));
+            color: white;
+            background: linear-gradient(120deg, #172554, #1d4ed8);
+        }
+
+        .hero h1 {
+            margin: 0 0 0.35rem;
+            font-size: clamp(2rem, 5vw, 3rem);
+        }
+
+        .hero p {
+            max-width: 740px;
+            margin: 0;
+            color: #dbeafe;
+        }
+
+        main {
+            width: min(1200px, calc(100% - 2rem));
+            margin: 1.5rem auto 4rem;
+        }
+
+        .intro,
+        .panel,
+        .preview-panel,
+        .quick-guide {
+            padding: 1.2rem;
+            border: 1px solid #dbe3ef;
+            border-radius: 14px;
+            background: white;
+            box-shadow: 0 5px 20px rgb(23 32 51 / 5%);
+        }
+
+        h2,
+        h3 {
+            margin-top: 0;
+            line-height: 1.25;
+        }
+
+        .intro {
+            margin-bottom: 1rem;
+        }
+
+        .intro p:last-child {
+            margin-bottom: 0;
+        }
+
+        .playground {
+            display: grid;
+            grid-template-columns: minmax(280px, 350px) minmax(0, 1fr);
+            align-items: start;
+            gap: 1rem;
+        }
+
+        .controls {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .panel h2 {
+            margin-bottom: 0.9rem;
+            font-size: 1.15rem;
+        }
+
+        .field {
+            display: grid;
+            gap: 0.3rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .field:last-child {
+            margin-bottom: 0;
+        }
+
+        .field label,
+        .field-label {
+            font-size: 0.92rem;
+            font-weight: 700;
+        }
+
+        .field small {
+            color: #64748b;
+        }
+
+        select,
+        input[type="number"] {
+            width: 100%;
+            min-height: 42px;
+            padding: 0.5rem 0.65rem;
+            border: 1px solid #bdc9d9;
+            border-radius: 7px;
+            color: #172033;
+            background: white;
+        }
+
+        select:focus-visible,
+        input:focus-visible,
+        button:focus-visible {
+            outline: 3px solid #93c5fd;
+            outline-offset: 2px;
+        }
+
+        .gap-fields,
+        .item-fields {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.65rem;
+        }
+
+        .item-picker {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 0.4rem;
+        }
+
+        .item-picker button,
+        .actions button {
+            min-height: 40px;
+            padding: 0.4rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            color: #263449;
+            background: #f8fafc;
+            cursor: pointer;
+        }
+
+        .item-picker button[aria-pressed="true"] {
+            border-color: #1d4ed8;
+            color: #1e40af;
+            background: #dbeafe;
+            font-weight: 700;
+        }
+
+        .actions {
+            display: flex;
+            gap: 0.6rem;
+        }
+
+        .actions button {
+            flex: 1;
+            padding: 0.55rem 0.7rem;
+        }
+
+        .actions button:hover,
+        .item-picker button:hover {
+            border-color: #64748b;
+        }
+
+        .preview-panel {
+            min-width: 0;
+        }
+
+        .preview-header {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .preview-header h2 {
+            margin-bottom: 0.75rem;
+            font-size: 1.2rem;
+        }
+
+        .axis-note {
+            color: #475569;
+            font-size: 0.9rem;
+        }
+
+        .stage {
+            padding: 0.75rem;
+            overflow: auto;
+            border: 1px dashed #94a3b8;
+            border-radius: 10px;
+            background-color: #f8fafc;
+            background-image: radial-gradient(#cbd5e1 0.7px, transparent 0.7px);
+            background-size: 14px 14px;
+        }
+
+        .container {
+            display: flex;
+            flex-flow: row nowrap;
+            justify-content: flex-start;
+            align-content: stretch;
+            align-items: stretch;
+            gap: 8px;
+            width: 100%;
+            min-width: 260px;
+            height: 340px;
+            padding: 10px;
+            border: 3px solid #334155;
+            border-radius: 8px;
+            background: #dbeafe;
+            transition: height 160ms ease;
+        }
+
+        .container.is-inline-flex {
+            display: inline-flex;
+            width: max-content;
+            min-width: 100%;
+        }
+
+        .box {
+            display: grid;
+            flex: 0 1 110px;
+            align-content: center;
+            justify-items: center;
+            min-width: 58px;
+            min-height: 68px;
+            padding: 0.45rem;
+            border: 2px solid rgb(0 0 0 / 16%);
+            border-radius: 9px;
+            color: #101828;
+            font-weight: 800;
+            text-align: center;
+            overflow-wrap: anywhere;
+            transition: flex 160ms ease, order 160ms ease, align-self 160ms ease;
+        }
+
+        .box small {
+            display: block;
+            font-size: 0.72rem;
+            font-weight: 600;
+        }
+
+        .red {
+            background: #fca5a5;
+        }
+
+        .blue {
+            background: #93c5fd;
+        }
+
+        .green {
+            background: #86efac;
+        }
+
+        .yellow {
+            background: #fde047;
+        }
+
+        .orange {
+            background: #fdba74;
+        }
+
+        .box.is-selected {
+            outline: 4px solid #172554;
+            outline-offset: 2px;
+        }
+
+        .css-output {
+            margin-top: 1rem;
+        }
+
+        .css-output h3 {
+            margin-bottom: 0.45rem;
+            font-size: 1rem;
+        }
+
+        pre {
+            margin: 0;
+            padding: 0.9rem;
+            overflow: auto;
+            border-radius: 8px;
+            color: #dbeafe;
+            background: #0f172a;
+            font-size: 0.85rem;
+            line-height: 1.55;
+            tab-size: 2;
+        }
+
+        .property-explainer {
+            min-height: 3.2em;
+            margin: 0.8rem 0 0;
+            padding: 0.7rem 0.8rem;
+            border-left: 4px solid #3b82f6;
+            border-radius: 4px;
+            color: #334155;
+            background: #eff6ff;
+        }
+
+        .quick-guide {
+            margin-top: 1rem;
+        }
+
+        .quick-guide h2 {
+            font-size: 1.2rem;
+        }
+
+        .guide-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1rem;
+        }
+
+        .guide-grid p {
+            margin: 0;
+        }
+
+        code {
+            padding: 0.08rem 0.28rem;
+            border-radius: 4px;
+            color: #1e3a8a;
+            background: #eff6ff;
+        }
+
+        @media (max-width: 850px) {
+            .playground {
+                grid-template-columns: 1fr;
+            }
+
+            .controls {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 560px) {
+            main {
+                width: min(100% - 1rem, 1200px);
+                margin-top: 0.75rem;
+            }
+
+            .hero {
+                padding: 1.6rem 1rem;
+            }
+
+            .controls,
+            .guide-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .container {
+                height: 300px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="hero">
+        <h1>Flexbox Playground</h1>
+        <p>Change a property and watch the colored boxes move. Flexbox lays items out along a main axis and a cross axis.</p>
+    </header>
+
+    <main>
+        <section class="intro">
+            <strong>Quick start:</strong> use the controls, select a box to change its individual item properties, and read the generated CSS. Try changing direction, then notice how the main and cross axes change.
+        </section>
+
+        <div class="playground">
+            <div class="controls">
+                <section class="panel" aria-labelledby="container-controls-title">
+                    <h2 id="container-controls-title">Flex container</h2>
+
+                    <div class="field">
+                        <label for="display">display</label>
+                        <select id="display">
+                            <option value="flex">flex</option>
+                            <option value="inline-flex">inline-flex</option>
+                        </select>
+                        <small>Turns the element into a flex container.</small>
+                    </div>
+
+                    <div class="field">
+                        <label for="direction">flex-direction</label>
+                        <select id="direction">
+                            <option value="row">row</option>
+                            <option value="row-reverse">row-reverse</option>
+                            <option value="column">column</option>
+                            <option value="column-reverse">column-reverse</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="wrap">flex-wrap</label>
+                        <select id="wrap">
+                            <option value="nowrap">nowrap</option>
+                            <option value="wrap">wrap</option>
+                            <option value="wrap-reverse">wrap-reverse</option>
+                        </select>
+                        <small>Resize your browser or increase the item basis to see wrapping.</small>
+                    </div>
+
+                    <div class="field">
+                        <label for="justify">justify-content <span>(main axis)</span></label>
+                        <select id="justify">
+                            <option value="flex-start">flex-start</option>
+                            <option value="flex-end">flex-end</option>
+                            <option value="center">center</option>
+                            <option value="space-between">space-between</option>
+                            <option value="space-around">space-around</option>
+                            <option value="space-evenly">space-evenly</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="alignItems">align-items <span>(cross axis)</span></label>
+                        <select id="alignItems">
+                            <option value="stretch">stretch</option>
+                            <option value="flex-start">flex-start</option>
+                            <option value="flex-end">flex-end</option>
+                            <option value="center">center</option>
+                            <option value="baseline">baseline</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="alignContent">align-content <span>(wrapped lines)</span></label>
+                        <select id="alignContent">
+                            <option value="normal">normal</option>
+                            <option value="flex-start">flex-start</option>
+                            <option value="flex-end">flex-end</option>
+                            <option value="center">center</option>
+                            <option value="space-between">space-between</option>
+                            <option value="space-around">space-around</option>
+                            <option value="space-evenly">space-evenly</option>
+                            <option value="stretch">stretch</option>
+                        </select>
+                        <small>Works when there are multiple flex lines (use flex-wrap: wrap).</small>
+                    </div>
+
+                    <div class="gap-fields">
+                        <div class="field">
+                            <label for="rowGap">row-gap (px)</label>
+                            <input id="rowGap" type="number" min="0" max="60" value="8">
+                        </div>
+                        <div class="field">
+                            <label for="columnGap">column-gap (px)</label>
+                            <input id="columnGap" type="number" min="0" max="60" value="8">
+                        </div>
+                    </div>
+                </section>
+
+                <section class="panel" aria-labelledby="item-controls-title">
+                    <h2 id="item-controls-title">Flex item</h2>
+                    <div class="field">
+                        <span class="field-label">Choose an item</span>
+                        <div class="item-picker" role="group" aria-label="Choose flex item">
+                            <button type="button" data-item="0" aria-pressed="true">1</button>
+                            <button type="button" data-item="1" aria-pressed="false">2</button>
+                            <button type="button" data-item="2" aria-pressed="false">3</button>
+                            <button type="button" data-item="3" aria-pressed="false">4</button>
+                            <button type="button" data-item="4" aria-pressed="false">5</button>
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label for="order">order</label>
+                        <input id="order" type="number" min="-5" max="10" value="0">
+                        <small>Changes visual order; the DOM stays the same.</small>
+                    </div>
+
+                    <div class="item-fields">
+                        <div class="field">
+                            <label for="grow">flex-grow</label>
+                            <input id="grow" type="number" min="0" max="5" step="0.1" value="0">
+                        </div>
+                        <div class="field">
+                            <label for="shrink">flex-shrink</label>
+                            <input id="shrink" type="number" min="0" max="5" step="0.1" value="1">
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label for="basis">flex-basis</label>
+                        <select id="basis">
+                            <option value="auto">auto</option>
+                            <option value="60px">60px</option>
+                            <option value="110px" selected>110px</option>
+                            <option value="100px">100px</option>
+                            <option value="150px">150px</option>
+                            <option value="200px">200px</option>
+                            <option value="30%">30%</option>
+                        </select>
+                        <small>The starting size before free space is distributed.</small>
+                    </div>
+
+                    <div class="field">
+                        <label for="alignSelf">align-self</label>
+                        <select id="alignSelf">
+                            <option value="auto">auto</option>
+                            <option value="stretch">stretch</option>
+                            <option value="flex-start">flex-start</option>
+                            <option value="flex-end">flex-end</option>
+                            <option value="center">center</option>
+                            <option value="baseline">baseline</option>
+                        </select>
+                        <small>Overrides align-items for this item only.</small>
+                    </div>
+                </section>
+
+                <div class="actions">
+                    <button id="reset" type="button">Reset playground</button>
+                </div>
+            </div>
+
+            <section class="preview-panel" aria-labelledby="preview-title">
+                <div class="preview-header">
+                    <h2 id="preview-title">Live preview</h2>
+                    <span class="axis-note" id="axisNote" aria-live="polite"></span>
+                </div>
+
+                <div class="stage">
+                    <div class="container" id="flexContainer">
+                        <div class="red box item-1 is-selected" data-flex-item>
+                            1<small>Item 1</small>
+                        </div>
+                        <div class="blue box item-2" data-flex-item>
+                            2<small>Item 2</small>
+                        </div>
+                        <div class="green box item-3" data-flex-item>
+                            3<small>Item 3</small>
+                        </div>
+                        <div class="yellow box item-4" data-flex-item>
+                            4<small>Item 4</small>
+                        </div>
+                        <div class="orange box item-5" data-flex-item>
+                            5<small>Item 5</small>
+                        </div>
+                    </div>
+                </div>
+
+                <p class="property-explainer" id="explainer" aria-live="polite"></p>
+
+                <div class="css-output">
+                    <h3>CSS being applied</h3>
+                    <pre><code id="cssOutput"></code></pre>
+                </div>
+            </section>
+        </div>
+
+        <section class="quick-guide">
+            <h2>Flexbox in a minute</h2>
+            <div class="guide-grid">
+                <p><strong>Main axis:</strong> set by <code>flex-direction</code>. <code>justify-content</code> positions items along it.</p>
+                <p><strong>Cross axis:</strong> perpendicular to the main axis. <code>align-items</code> aligns items on it.</p>
+                <p><strong>Multiple lines:</strong> <code>flex-wrap</code> allows wrapping; <code>align-content</code> distributes those lines, not individual items.</p>
+                <p><strong>Item sizing:</strong> <code>flex</code> is shorthand for <code>flex-grow</code>, <code>flex-shrink</code>, and <code>flex-basis</code>.</p>
+                <p><strong>Spacing:</strong> <code>gap</code> adds space between items without adding margins to the items.</p>
+                <p><strong>Order:</strong> <code>order</code> changes visual order only. Prefer to keep the source/keyboard order meaningful.</p>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const container = document.querySelector("#flexContainer");
+        const items = Array.from(document.querySelectorAll("[data-flex-item]"));
+        const controls = {
+            display: document.querySelector("#display"),
+            direction: document.querySelector("#direction"),
+            wrap: document.querySelector("#wrap"),
+            justify: document.querySelector("#justify"),
+            alignItems: document.querySelector("#alignItems"),
+            alignContent: document.querySelector("#alignContent"),
+            rowGap: document.querySelector("#rowGap"),
+            columnGap: document.querySelector("#columnGap"),
+            order: document.querySelector("#order"),
+            grow: document.querySelector("#grow"),
+            shrink: document.querySelector("#shrink"),
+            basis: document.querySelector("#basis"),
+            alignSelf: document.querySelector("#alignSelf")
+        };
+
+        const defaultValues = Object.fromEntries(
+            Object.entries(controls).map(([name, control]) => [name, control.value])
+        );
+        let selectedIndex = 0;
+
+        function selectedItem() {
+            return items[selectedIndex];
+        }
+
+        function updateItemControls() {
+            const item = selectedItem();
+            controls.order.value = item.style.order || "0";
+            controls.grow.value = item.style.flexGrow || "0";
+            controls.shrink.value = item.style.flexShrink || "1";
+            controls.basis.value = item.style.flexBasis || "110px";
+            controls.alignSelf.value = item.style.alignSelf || "auto";
+            items.forEach((box, index) => {
+                box.classList.toggle("is-selected", index === selectedIndex);
+            });
+            document.querySelectorAll("[data-item]").forEach((button, index) => {
+                button.setAttribute("aria-pressed", String(index === selectedIndex));
+            });
+        }
+
+        function updatePreview() {
+            container.classList.toggle("is-inline-flex", controls.display.value === "inline-flex");
+            container.style.display = controls.display.value;
+            container.style.flexDirection = controls.direction.value;
+            container.style.flexWrap = controls.wrap.value;
+            container.style.justifyContent = controls.justify.value;
+            container.style.alignItems = controls.alignItems.value;
+            container.style.alignContent = controls.alignContent.value;
+            container.style.rowGap = `${Math.max(0, Number(controls.rowGap.value) || 0)}px`;
+            container.style.columnGap = `${Math.max(0, Number(controls.columnGap.value) || 0)}px`;
+
+            const item = selectedItem();
+            item.style.order = controls.order.value;
+            item.style.flexGrow = controls.grow.value;
+            item.style.flexShrink = controls.shrink.value;
+            item.style.flexBasis = controls.basis.value;
+            item.style.alignSelf = controls.alignSelf.value;
+
+            const direction = controls.direction.value;
+            const mainAxis = direction.startsWith("row") ? "horizontal" : "vertical";
+            document.querySelector("#axisNote").textContent =
+                `Main axis: ${mainAxis} · Cross axis: ${mainAxis === "horizontal" ? "vertical" : "horizontal"}`;
+            document.querySelector("#explainer").textContent = getExplanation();
+            updateCSSOutput();
+        }
+
+        function getExplanation() {
+            const descriptions = {
+                display: "display creates the flex formatting context; inline-flex behaves like an inline-level flex container.",
+                direction: `flex-direction: ${controls.direction.value} sets the main axis. The main axis is ${controls.direction.value.startsWith("row") ? "horizontal" : "vertical"} in this preview.`,
+                wrap: `flex-wrap: ${controls.wrap.value} controls whether items stay on one line or wrap onto multiple lines.`,
+                justify: `justify-content: ${controls.justify.value} distributes or positions items along the main axis.`,
+                alignItems: `align-items: ${controls.alignItems.value} aligns all items along the cross axis.`,
+                alignContent: `align-content: ${controls.alignContent.value} positions multiple flex lines on the cross axis. It needs wrapping and extra cross-axis space.`,
+                rowGap: `row-gap: ${controls.rowGap.value || 0}px sets the gap between rows of items.`,
+                columnGap: `column-gap: ${controls.columnGap.value || 0}px sets the gap between columns of items.`,
+                order: `order: ${controls.order.value || 0} places selected item ${selectedIndex + 1} in visual order. Items with the same order keep their source order.`,
+                grow: `flex-grow: ${controls.grow.value || 0} lets selected item ${selectedIndex + 1} take a share of positive free space.`,
+                shrink: `flex-shrink: ${controls.shrink.value || 0} controls how much selected item ${selectedIndex + 1} shrinks when space is insufficient.`,
+                basis: `flex-basis: ${controls.basis.value} sets selected item ${selectedIndex + 1}'s initial main-axis size before grow or shrink.`,
+                alignSelf: `align-self: ${controls.alignSelf.value} overrides align-items for selected item ${selectedIndex + 1}.`
+            };
+
+            const active = document.activeElement;
+            const activeEntry = Object.entries(controls).find(([, control]) => control === active);
+            const property = activeEntry ? activeEntry[0] : "direction";
+            return descriptions[property];
+        }
+
+        function updateCSSOutput() {
+            const styles = [
+                `display: ${controls.display.value};`,
+                `flex-flow: ${controls.direction.value} ${controls.wrap.value};`,
+                `justify-content: ${controls.justify.value};`,
+                `align-items: ${controls.alignItems.value};`,
+                `align-content: ${controls.alignContent.value};`,
+                `row-gap: ${controls.rowGap.value || 0}px;`,
+                `column-gap: ${controls.columnGap.value || 0}px;`
+            ];
+
+            const item = selectedItem();
+            styles.push(
+                "",
+                `/* Item ${selectedIndex + 1} */`,
+                `order: ${item.style.order || 0};`,
+                `flex: ${item.style.flexGrow || 0} ${item.style.flexShrink || 1} ${item.style.flexBasis || "110px"};`,
+                `align-self: ${item.style.alignSelf || "auto"};`
+            );
+            document.querySelector("#cssOutput").textContent = `.container {\n  ${styles.slice(0, 7).join("\n  ")}\n}\n\n.item-${selectedIndex + 1} {\n  ${styles.slice(8).join("\n  ")}\n}`;
+        }
+
+        Object.values(controls).forEach((control) => {
+            control.addEventListener("input", updatePreview);
+            control.addEventListener("change", updatePreview);
+        });
+
+        document.querySelectorAll("[data-item]").forEach((button) => {
+            button.addEventListener("click", () => {
+                selectedIndex = Number(button.dataset.item);
+                updateItemControls();
+                updatePreview();
+            });
+        });
+
+        document.querySelector("#reset").addEventListener("click", () => {
+            Object.entries(defaultValues).forEach(([name, value]) => {
+                controls[name].value = value;
+            });
+            items.forEach((item) => {
+                item.style.order = "";
+                item.style.flexGrow = "";
+                item.style.flexShrink = "";
+                item.style.flexBasis = "";
+                item.style.alignSelf = "";
+            });
+            selectedIndex = 0;
+            updateItemControls();
+            updatePreview();
+        });
+
+        updateItemControls();
+        updatePreview();
+    </script>
+</body>
+</html>

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Five-Image Card</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            display: grid;
+            min-height: 100vh;
+            margin: 0;
+            padding: 2rem 1rem;
+            place-items: center;
+            background: #eef2f7;
+            color: #172033;
+            font-family: Arial, sans-serif;
+        }
+
+        .gallery-card {
+            width: min(100%, 1000px);
+            padding: 1.5rem;
+            border: 1px solid #dbe3ef;
+            border-radius: 16px;
+            background: white;
+            box-shadow: 0 12px 32px rgb(23 32 51 / 10%);
+        }
+
+        .gallery-card h1 {
+            margin: 0 0 0.4rem;
+        }
+
+        .gallery-card > p {
+            margin: 0 0 1.25rem;
+            color: #64748b;
+        }
+
+        .image-grid {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 0.75rem;
+        }
+
+        figure {
+            min-width: 0;
+            margin: 0;
+            overflow: hidden;
+            border-radius: 10px;
+            background: #f1f5f9;
+        }
+
+        .gallery-image {
+            display: block;
+            width: 100%;
+            height: auto;
+            aspect-ratio: 4 / 3;
+            object-fit: cover;
+            transition: transform 200ms ease;
+        }
+
+        figure:hover .gallery-image {
+            transform: scale(1.05);
+        }
+
+        figcaption {
+            padding: 0.6rem;
+            font-size: 0.9rem;
+            font-weight: 700;
+        }
+
+        @media (max-width: 760px) {
+            .image-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 480px) {
+            .gallery-card {
+                padding: 1rem;
+            }
+
+            .image-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .gallery-image {
+                transition: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main class="gallery-card">
+        <h1>Nature Gallery</h1>
+        <p>Five landscape photos in one responsive card.</p>
+
+        <div class="image-grid">
+            <figure>
+                <svg class="gallery-image" viewBox="0 0 600 450" role="img" aria-labelledby="mountain-title">
+                    <title id="mountain-title">Sunlit mountain landscape</title>
+                    <rect width="600" height="450" fill="#bae6fd"/>
+                    <circle cx="450" cy="105" r="48" fill="#fde68a"/>
+                    <path d="M0 320 160 125l115 145 92-105 233 190v95H0Z" fill="#64748b"/>
+                    <path d="m160 125 58 73-48-17-28 34-22-11Zm207 40 47 63-44-18-35 31-21-13Z" fill="#f8fafc"/>
+                    <path d="M0 350q150-60 280 5t320-5v100H0Z" fill="#166534"/>
+                </svg>
+                <figcaption>Mountain light</figcaption>
+            </figure>
+            <figure>
+                <svg class="gallery-image" viewBox="0 0 600 450" role="img" aria-labelledby="lake-title">
+                    <title id="lake-title">Mountain reflected in a calm lake</title>
+                    <rect width="600" height="450" fill="#bae6fd"/>
+                    <circle cx="130" cy="105" r="42" fill="#fef3c7"/>
+                    <path d="M0 260 140 110l125 145 95-120 240 175v45H0Z" fill="#475569"/>
+                    <path d="m140 110 55 66-52-17-26 28-20-12Zm220 25 53 68-46-19-34 29-23-12Z" fill="#f1f5f9"/>
+                    <path d="M155 270q145 20 290 0l-95 180H250Z" fill="#67e8f9"/>
+                    <path d="M0 337q160-40 300 0t300 0v113H0Z" fill="#155e75"/>
+                </svg>
+                <figcaption>Still waters</figcaption>
+            </figure>
+            <figure>
+                <svg class="gallery-image" viewBox="0 0 600 450" role="img" aria-labelledby="valley-title">
+                    <title id="valley-title">Green valley surrounded by mountains</title>
+                    <rect width="600" height="450" fill="#dbeafe"/>
+                    <path d="M0 270 130 105l130 165 100-120 240 140v160H0Z" fill="#64748b"/>
+                    <path d="m130 105 54 68-43-15-26 27-22-13Zm230 30 50 63-48-17-33 27-19-12Z" fill="#f8fafc"/>
+                    <path d="M0 290q110-35 220 10t190-3q95-40 190 0v153H0Z" fill="#4d7c0f"/>
+                    <path d="M250 450q92-95 65-155 90 63 35 155Z" fill="#38bdf8"/>
+                    <path d="M0 380q160-35 290 18t310-12v64H0Z" fill="#365314"/>
+                </svg>
+                <figcaption>Green valley</figcaption>
+            </figure>
+            <figure>
+                <svg class="gallery-image" viewBox="0 0 600 450" role="img" aria-labelledby="sunrise-title">
+                    <title id="sunrise-title">Golden sunrise over a quiet landscape</title>
+                    <rect width="600" height="450" fill="#fdba74"/>
+                    <circle cx="300" cy="190" r="75" fill="#fef08a"/>
+                    <path d="M0 330 125 185l110 117 118-160 247 210v98H0Z" fill="#9a3412"/>
+                    <path d="m125 185 48 57-42-13-25 25-18-11Zm228-43 62 83-51-20-37 31-21-13Z" fill="#ffedd5"/>
+                    <path d="M0 360q135-58 280 8t320-8v90H0Z" fill="#7c2d12"/>
+                </svg>
+                <figcaption>Golden sunrise</figcaption>
+            </figure>
+            <figure>
+                <svg class="gallery-image" viewBox="0 0 600 450" role="img" aria-labelledby="forest-title">
+                    <title id="forest-title">Sunlight passing through a green forest</title>
+                    <rect width="600" height="450" fill="#bbf7d0"/>
+                    <circle cx="480" cy="85" r="36" fill="#fef3c7"/>
+                    <path d="M0 300 150 80l150 220 130-185 170 205v130H0Z" fill="#166534"/>
+                    <path d="M0 365q160-80 300 0t300-10v95H0Z" fill="#15803d"/>
+                </svg>
+                <figcaption>Forest path</figcaption>
+            </figure>
+        </div>
+    </main>
+</body>
+</html>

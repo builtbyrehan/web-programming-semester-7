@@ -1,0 +1,321 @@
+width: 180px
+height: 100px
+padding: 12px
+3px border
+
+
+what is the total height and width? 
+if ? box-sizing : content-box? 
+
+
+
+
+
+==================================
+SOLUTIO FOR CONTENT box
+==================================
+
+
+
+
+
+
+
+
+
+================================================
+total width:  formula
+width + left/right padding + left/right border
+
+formula of total height: 
+total height: height + top/bottom paddding + top/botom border
+===================================================
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+solution: ======================================= of width
+width = 180px + 12 + 12 + 3px + 3px
+width = 210px total
+
+
+
+solution of =====================================height
+height: 
+height + top/ bottom padding + top/bottom border
+= 100px + 12 + 12 + 6
+130px
+
+
+ 210 px x 130 px
+
+ 27,300 pixel square
+
+
+
+============================================================
+same quesiton but now we will solve it for 
+
+box-sizing: border-box;
+
+
+
+
+
+
+WE ARE NOT DEALING WITH MARGIN IN BOTH TYPES ***
+
+
+
+
+width: 240px
+
+
+height: 160px
+
+
+padding: 15px
+
+
+border 4px
+
+
+
+we are going to sovle it by box-sizing: border-box
+
+
+for height: 
+total height -(padding top + padding bottom) - (border top + border bottom)
+160 - (30) - (8)
+160 - 38 = 122
+
+total width: width - left / right padding - left / right border
+= 240 - 30 - 8
+240 - 38
+= 202
+
+final answer = 122 x 202 piexel square
+
+
+
+
+
+why do we use javascript?
+
+
+form 
+
+html 
+
+
+css
+
+
+- client side validation
+- server side validation
+
+-
+client side
+
+
+forms k,o check krna hota
+
+phone number kya thek hai k nahi
+email
+passowrd
+limiits
+? 
+
+
+javascript
+
+
+
+
+aur jab
+
+
+user button click krdeta
+hait
+to wo data
+
+
+javascript osko validate
+
+
+aur phri server k pass jany se pehle pehle
+
+js achy sy osko validate krtdeti hai
+
+
+
+aur badmein
+
+
+jab server pr jata data
+
+to php wo isok ddeal krdeta
+
+
+yani database 
+
+
+e
+
+
+
+
+<button onClick="sayHello()" class="msg"> Click Me :) </button>
+
+js
+
+
+
+<script>
+    const button = document.getElementByClass("msg");
+
+    function sayHello() {
+        button.content = "Hi Jawaria Madam Gee <3";
+    }
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Student Course Registration Form</h1>
+    <p>Web Programming Classes - Extra Classes</p>
+
+    <form id = "registrationForm" action= "" method = "POST">
+        <label for = "name">Name: </label>
+        <input type="text" id="name" name= "name" placeholder="Rehan Shafique">
+        <span class="name-error"></span>
+
+        <br><br>
+
+
+        <label for = "phone">Enter Phone</label>
+        <input type="tel" id="phone" name="phone" placeholder="0300-XXXXXXX">
+        <span class="phone-error"></span>
+
+        <br><br>
+
+        <label for = "email">Enter email</label>
+        <input type="email"  name = "email" id= "email" placeholder="rehanshafique995@gmail.com">
+        <span class="email-error"></span>
+
+        <br><br>
+
+
+        <lablel for = "slot">Selection Slot</label>
+        <select id = "slot" name= "slot">
+        <option value="">--select a slot--</option>
+        <option value="morning">Morning</option>
+        <option value="evening">Evening</option>
+        <option value="night">Night</option>
+
+        </select>
+        <span class="slot-error"></span>
+
+        <br><br>
+
+        <button>Submit</button>
+    </form>
+
+<script>
+
+        // Display error
+        function showError(input, errorId, message) {
+            document.getElementById(errorId).innerText = message;
+        }
+
+        // Clear error
+        function clearError(input, errorId) {
+            document.getElementById(errorId).innerText = "";
+        }
+
+        function checkForm() {
+            let ok = true;
+
+            const name = document.getElementById("name");
+            if (name.value.trim() < 3) {
+                showError(name,"name-error","Please Enter a valid name");
+                ok = false;
+            } else {
+                clearError(name,"name-error");
+            }
+
+
+            const mobile = document.getElementById("mobile");
+            const pattern = /^03\d{2}-\d{7}$/;
+            if (pattern.test(mobile.value.trim()) === false) {
+                showError(mobile,"mobile-error","Enter a valid phone number");
+                ok = false;
+            } else {
+                clearError(mobile,"mobile-error");
+            }
+
+            const email = document.getElementById("email");
+            const emailPattern = /^[^\s@]+@[\s@]+\.[^\s@]+^\$/;
+            if (emailPattern.test(email.value.trim()) === false) {
+                showError(email,"email-error","Enter a valid email address");
+                ok = false;
+            } else{
+                clearError(email,"email-error");
+            }
+
+            const slot = document.getElementById("slot");
+            if (slot.value.trim() === "") {
+                showeError(slot,"slot-error","Please choose a preffered slot");
+                ok = false;
+            } else {
+                clearError(slot,"slot-error");
+            }
+
+
+            return ok;
+
+
+
+        }
+
+</script>
+</body>
+</html>
+

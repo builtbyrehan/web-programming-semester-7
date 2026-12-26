@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sticky Navbar</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+        }
+
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 1;
+            background-color: #1f2937;
+        }
+
+        .navbar ul {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin: 0;
+            padding: 0.75rem 1rem;
+            list-style: none;
+        }
+
+        .navbar a {
+            display: block;
+            padding: 0.5rem 1rem;
+            color: white;
+            text-decoration: none;
+        }
+
+        .navbar a:hover,
+        .navbar a:focus-visible {
+            background-color: #374151;
+            border-radius: 4px;
+        }
+
+        main {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        section {
+            min-height: 100vh;
+            padding: 1rem 0;
+        }
+
+        @media (max-width: 600px) {
+            .navbar ul {
+                flex-direction: column;
+                gap: 0;
+            }
+
+            .navbar a {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar" aria-label="Main navigation">
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <section id="home">
+            <h1>Sticky Navbar Example</h1>
+            <p>Scroll down the page. The navbar sticks to the top when it reaches the top of the viewport.</p>
+        </section>
+        <section id="about">
+            <h2>About</h2>
+            <p>This section gives the page enough content to demonstrate the sticky navbar while scrolling.</p>
+        </section>
+        <section id="contact">
+            <h2>Contact</h2>
+            <p>The navbar is horizontal on desktop and becomes vertical on smaller screens.</p>
+        </section>
+    </main>
+    <script src="index.js"></script>
+</body>
+</html>

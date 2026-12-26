@@ -1,0 +1,164 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Course Registration</title>
+</head>
+
+<body>
+
+    <h1>Student Course Registration Form</h1>
+    <p>Web Programming Classes - Extra Classes</p>
+
+    <form id="registrationForm" action="" method="POST"
+        onsubmit="return checkForm()">
+
+        <!-- Name -->
+        <label for="name">Name:</label>
+        <input type="text" id="name" name="name"
+            placeholder="Rehan Shafique">
+        <span id="name-error"></span>
+
+        <br><br>
+
+        <!-- Phone -->
+        <label for="phone">Enter Phone</label>
+        <input type="tel" id="phone" name="phone"
+            placeholder="0300-XXXXXXX">
+        <span id="phone-error"></span>
+
+        <br><br>
+
+        <!-- Email -->
+        <label for="email">Enter email</label>
+        <input type="email" name="email" id="email"
+            placeholder="rehanshafique995@gmail.com">
+        <span id="email-error"></span>
+
+        <br><br>
+
+        <!-- Preferred Slot -->
+        <label for="slot">Selection Slot</label>
+
+        <select id="slot" name="slot">
+            <option value="">--select a slot--</option>
+            <option value="morning">Morning</option>
+            <option value="evening">Evening</option>
+            <option value="night">Night</option>
+        </select>
+
+        <span id="slot-error"></span>
+
+        <br><br>
+
+        <button type="submit">Submit</button>
+
+    </form>
+
+
+    <script>
+
+        // Display error
+        function showError(input, errorId, message) {
+            document.getElementById(errorId).innerText = message;
+        }
+
+        // Clear error
+        function clearError(input, errorId) {
+            document.getElementById(errorId).innerText = "";
+        }
+
+
+        function checkForm() {
+
+            let ok = true;
+
+
+            // 1. Name Validation
+
+            const name = document.getElementById("name");
+
+            if (name.value.trim().length < 3) {
+
+                showError(name, "name-error",
+                    "Please Enter a valid name");
+
+                ok = false;
+
+            } else {
+
+                clearError(name, "name-error");
+
+            }
+
+
+            // 2. Mobile Number Validation
+
+            const mobile = document.getElementById("phone");
+
+            const pattern = /^03\d{2}-\d{7}$/;
+
+            if (pattern.test(mobile.value.trim()) === false) {
+
+                showError(mobile, "phone-error",
+                    "Enter a valid phone number (0300-1234567)");
+
+                ok = false;
+
+            } else {
+
+                clearError(mobile, "phone-error");
+
+            }
+
+
+            // 3. Email Validation
+
+            const email = document.getElementById("email");
+
+            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+            if (emailPattern.test(email.value.trim()) === false) {
+
+                showError(email, "email-error",
+                    "Enter a valid email address");
+
+                ok = false;
+
+            } else {
+
+                clearError(email, "email-error");
+
+            }
+
+
+            // 4. Preferred Slot Validation
+
+            const slot = document.getElementById("slot");
+
+            if (slot.value.trim() === "") {
+
+                showError(slot, "slot-error",
+                    "Please choose a preferred slot");
+
+                ok = false;
+
+            } else {
+
+                clearError(slot, "slot-error");
+
+            }
+
+
+            return ok;
+
+        }
+
+    </script>
+
+</body>
+
+</html>

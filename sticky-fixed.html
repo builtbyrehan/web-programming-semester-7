@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sticky vs. Fixed Position</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            color: #172033;
+            background: #f4f7fb;
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+        }
+
+        button,
+        a {
+            font: inherit;
+        }
+
+        .hero {
+            padding: 3rem 1.25rem;
+            color: white;
+            background: #172554;
+            text-align: center;
+        }
+
+        .hero h1 {
+            margin: 0 0 0.5rem;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+        }
+
+        .hero p {
+            max-width: 680px;
+            margin: 0 auto;
+        }
+
+        main {
+            width: min(900px, calc(100% - 2rem));
+            margin: 2rem auto 6rem;
+        }
+
+        .controls,
+        .info-card,
+        .after-stage {
+            padding: 1.25rem;
+            border: 1px solid #d7dfec;
+            border-radius: 12px;
+            background: white;
+            box-shadow: 0 4px 16px rgb(23 32 51 / 6%);
+        }
+
+        .controls h2,
+        .info-card h2,
+        .after-stage h2 {
+            margin-top: 0;
+        }
+
+        .button-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        button {
+            padding: 0.65rem 0.9rem;
+            border: 0;
+            border-radius: 7px;
+            color: white;
+            background: #334155;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1e293b;
+        }
+
+        button:focus-visible,
+        a:focus-visible {
+            outline: 3px solid #f59e0b;
+            outline-offset: 3px;
+        }
+
+        .jump-button {
+            background: #2563eb;
+        }
+
+        .jump-button:hover {
+            background: #1d4ed8;
+        }
+
+        .sticky-stage {
+            position: relative;
+            min-height: 220vh;
+            margin: 2rem 0;
+            padding: 2rem 1.25rem 1.25rem;
+            overflow: visible;
+            border: 2px solid #93c5fd;
+            border-radius: 12px;
+            background: linear-gradient(#eff6ff, #dbeafe);
+        }
+
+        .stage-intro {
+            min-height: 35vh;
+        }
+
+        .sticky-bar {
+            position: sticky;
+            top: 0;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            margin: 0 -1.25rem;
+            padding: 0.8rem 1.25rem;
+            color: white;
+            background: #2563eb;
+            box-shadow: 0 3px 10px rgb(23 32 51 / 18%);
+        }
+
+        .sticky-bar strong {
+            display: block;
+        }
+
+        .sticky-status {
+            flex-shrink: 0;
+            padding: 0.2rem 0.55rem;
+            border-radius: 999px;
+            color: #1e3a8a;
+            background: white;
+            font-size: 0.85rem;
+        }
+
+        .sticky-stage.sticky-off .sticky-bar {
+            position: static;
+        }
+
+        .stage-content {
+            max-width: 650px;
+            padding: 1rem 0;
+        }
+
+        .fixed-card {
+            position: fixed;
+            right: 1rem;
+            bottom: 1rem;
+            z-index: 5;
+            width: min(280px, calc(100vw - 2rem));
+            padding: 1rem;
+            border: 2px solid white;
+            border-radius: 12px;
+            color: white;
+            background: #c2410c;
+            box-shadow: 0 8px 24px rgb(23 32 51 / 28%);
+        }
+
+        .fixed-card strong {
+            display: block;
+            margin-bottom: 0.25rem;
+        }
+
+        .fixed-card.is-hidden {
+            display: none;
+        }
+
+        .after-stage {
+            min-height: 60vh;
+        }
+
+        @media (max-width: 560px) {
+            .sticky-bar {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 0.35rem;
+            }
+
+            .fixed-card {
+                right: 0.5rem;
+                bottom: 0.5rem;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="hero">
+        <h1>Sticky vs. Fixed</h1>
+        <p>Scroll and use the controls to compare how each position behaves.</p>
+    </header>
+
+    <main>
+        <section class="controls" aria-labelledby="controls-title">
+            <h2 id="controls-title">Try the demo</h2>
+            <div class="button-row">
+                <button class="jump-button" id="jump-button" type="button">Jump to sticky demo</button>
+                <button id="sticky-toggle" type="button" aria-pressed="true">Turn sticky off</button>
+                <button id="fixed-toggle" type="button" aria-pressed="true">Hide fixed card</button>
+                <button id="reset-button" type="button">Reset demo</button>
+            </div>
+        </section>
+
+        <section class="info-card" aria-labelledby="difference-title">
+            <h2 id="difference-title">The difference</h2>
+            <p><strong>Sticky (blue):</strong> starts in the normal page flow, sticks when it reaches the top, and stops at the edge of its containing section.</p>
+            <p><strong>Fixed (orange):</strong> is positioned relative to the viewport and stays there while you scroll the whole page.</p>
+        </section>
+
+        <section class="sticky-stage" id="sticky-stage" aria-labelledby="stage-title">
+            <div class="stage-intro">
+                <h2 id="stage-title">Sticky demo area</h2>
+                <p>Scroll down. The blue bar will stick to the top of the screen, but only while you are inside this blue section.</p>
+            </div>
+
+            <div class="sticky-bar" id="sticky-bar">
+                <strong>Sticky bar — contained by this section</strong>
+                <span class="sticky-status" id="sticky-status" aria-live="polite">Not stuck yet</span>
+            </div>
+
+            <div class="stage-content">
+                <h3>While scrolling inside this section</h3>
+                <p>The blue bar stays near the top of the viewport. Its containing section has a boundary, so the bar leaves when this section ends.</p>
+                <p>Use the “Turn sticky off” button to compare it with normal document flow. Turn it back on and scroll to the bottom of this blue area to see it stop sticking.</p>
+                <p>Keep scrolling to leave the sticky section. The blue bar will move away with its section.</p>
+            </div>
+        </section>
+
+        <section class="after-stage" aria-labelledby="after-title">
+            <h2 id="after-title">After the sticky section</h2>
+            <p>The blue sticky bar has ended with its section. The orange fixed card remains attached to the viewport.</p>
+            <p>Try hiding and showing the orange card, then use “Reset demo” to restore both examples.</p>
+        </section>
+    </main>
+
+    <aside class="fixed-card" id="fixed-card" aria-label="Fixed position example">
+        <strong>Fixed card</strong>
+        I stay in this viewport corner, even after the sticky section ends.
+    </aside>
+
+    <script>
+        const stickyStage = document.querySelector("#sticky-stage");
+        const stickyBar = document.querySelector("#sticky-bar");
+        const stickyStatus = document.querySelector("#sticky-status");
+        const stickyToggle = document.querySelector("#sticky-toggle");
+        const fixedCard = document.querySelector("#fixed-card");
+        const fixedToggle = document.querySelector("#fixed-toggle");
+
+        function updateStickyStatus() {
+            if (stickyStage.classList.contains("sticky-off")) {
+                stickyStatus.textContent = "Sticky is off";
+                return;
+            }
+
+            const barTop = stickyBar.getBoundingClientRect().top;
+            const stageBottom = stickyStage.getBoundingClientRect().bottom;
+            const isStuck = barTop <= 1 && stageBottom > stickyBar.offsetHeight;
+            stickyStatus.textContent = isStuck ? "Stuck to viewport" : "Not stuck yet";
+        }
+
+        document.querySelector("#jump-button").addEventListener("click", function () {
+            stickyStage.scrollIntoView({ behavior: "smooth" });
+        });
+
+        stickyToggle.addEventListener("click", function () {
+            const isOff = stickyStage.classList.toggle("sticky-off");
+            stickyToggle.setAttribute("aria-pressed", String(!isOff));
+            stickyToggle.textContent = isOff ? "Turn sticky on" : "Turn sticky off";
+            updateStickyStatus();
+        });
+
+        fixedToggle.addEventListener("click", function () {
+            const isHidden = fixedCard.classList.toggle("is-hidden");
+            fixedToggle.setAttribute("aria-pressed", String(!isHidden));
+            fixedToggle.textContent = isHidden ? "Show fixed card" : "Hide fixed card";
+        });
+
+        document.querySelector("#reset-button").addEventListener("click", function () {
+            stickyStage.classList.remove("sticky-off");
+            fixedCard.classList.remove("is-hidden");
+            stickyToggle.setAttribute("aria-pressed", "true");
+            stickyToggle.textContent = "Turn sticky off";
+            fixedToggle.setAttribute("aria-pressed", "true");
+            fixedToggle.textContent = "Hide fixed card";
+            window.scrollTo({ top: 0, behavior: "smooth" });
+            updateStickyStatus();
+        });
+
+        window.addEventListener("scroll", updateStickyStatus, { passive: true });
+        window.addEventListener("resize", updateStickyStatus);
+        updateStickyStatus();
+    </script>
+</body>
+</html>

@@ -1,0 +1,139 @@
+/* ============================================
+   Display and sizing examples
+   ============================================ */
+
+/*  selection by element name */ 
+/* now it is class based selection */
+
+body {
+    position: relative;
+    background-color: lightgoldenrodyellow;
+    border : 20px solid green;
+}
+.div1 {
+    display: inline;
+    background-color: lightblue;
+    border: 2px solid black;
+    height: 100px;
+    width: 100px;
+
+    /* visibility: hidden; */
+}
+
+/* inline ka matlab hai jitni space le rha hai, otni he lega. */
+
+/* Element-based selection */
+span {
+    background-color: lightgreen;
+    border: 2px solid rgb(25, 21, 21);
+    height: 50px;
+    width: 50px;
+}
+
+/* ============================================
+   Display behavior notes
+   ============================================ */
+
+/* what happens with display none? When you set an element's display property to "none" in CSS, it means that the element will not be displayed on the page at all. It will not take up any space in the layout, and it will not be visible to the user. The element is effectively removed from the document flow, so other elements will behave as if it does not exist. */
+/* how do display: hide work? There is no "display: hide" property in CSS. If you want to hide an element, you can use "display: none" or "visibility: hidden". The difference is that "display: none" removes the element from the document flow, while "visibility: hidden" keeps the space occupied by the element but makes it invisible. */
+
+/* ============================================
+   Box model
+   ============================================ */
+
+/*
+-
+
+1- border box (adjustments)
+
+2- content box (by default)
+
+border, padding,
+*/
+
+.jawaria {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    box-sizing: border-box;
+    background-color: black;
+    border: 2px solid blue;
+    color: white;
+    height: 200px;
+    margin: 20px;
+    padding: 20px;
+    width: 200px;
+}
+
+
+.container {
+    padding: 0;
+    /* position: relative; */
+    height: 1000px;
+    width: 1500px;
+    background-color: lightgray;
+    border: 2px solid black;
+}
+
+.container .box {
+    box-sizing: border-box;
+    /* background-color: lightblue; */
+    color: white;
+    border: 2px solid black;
+    height: 200px;
+    margin: 20px;
+    padding: 20px;
+    width: 200px;
+}
+.red{
+    position: absolute;
+    top:0;
+    right:0;
+    background-color: red;
+}
+.blue{
+    /* padding: 0; */
+
+    bottom: 0;
+    right: 0;
+    /* left
+    top */
+    position: absolute;
+    background-color: blue;
+}
+.green{
+    background-color: green;
+}
+
+
+.container_1 {
+    position: relative;
+    height: 500px;
+    width: 500px;
+    background-color: lightgray;
+    border: 2px solid black;
+}
+.j1{
+    position: absolute;
+    top: 0;
+    left: 0;
+    background-color: red;
+    z-index: 100;
+}
+.j2{
+    position: absolute;
+    top: 0;
+    left: 0;
+    background-color: blue;
+    z-index:1;
+}
+.j3{
+    position: absolute;
+    top: 0;
+    left: 0;
+    background-color: green;
+}
+.j1,.j2,.j3{
+    height: 100px;
+    width: 100px;
+}

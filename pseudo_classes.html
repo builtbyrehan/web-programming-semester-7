@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Pseudo-Classes</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 2rem 1rem;
+            color: #172033;
+            background: #f1f5f9;
+            font-family: Arial, sans-serif;
+            line-height: 1.55;
+        }
+
+        main {
+            width: min(850px, 100%);
+            margin: 0 auto;
+        }
+
+        h1,
+        h2 {
+            line-height: 1.25;
+        }
+
+        .intro,
+        .demo-card {
+            margin-bottom: 1rem;
+            padding: 1.25rem;
+            border: 1px solid #dbe3ef;
+            border-radius: 12px;
+            background: white;
+            box-shadow: 0 4px 16px rgb(23 32 51 / 5%);
+        }
+
+        .intro h1 {
+            margin-top: 0;
+        }
+
+        .intro p:last-child {
+            margin-bottom: 0;
+        }
+
+        .demo-button {
+            min-width: 200px;
+            min-height: 100px;
+            padding: 1rem;
+            border: 2px solid #111827;
+            border-radius: 8px;
+            color: white;
+            background: #dc2626;
+            font: inherit;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .demo-button:hover {
+            color: #fef08a;
+            background: #2563eb;
+        }
+
+        .demo-button:active {
+            color: white;
+            background: #15803d;
+            transform: scale(0.98);
+        }
+
+        .demo-button:focus-visible,
+        a:focus-visible,
+        input:focus-visible {
+            outline: 3px solid #f59e0b;
+            outline-offset: 3px;
+        }
+
+        .demo-button:focus-visible {
+            color: white;
+            background: #c2410c;
+        }
+
+        .demo-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .demo-links a:link {
+            color: #1d4ed8;
+        }
+
+        .demo-links a:visited {
+            color: #7e22ce;
+        }
+
+        .demo-links a:hover {
+            text-decoration-thickness: 3px;
+        }
+
+        .demo-links a:active {
+            color: #dc2626;
+        }
+
+        .item-list {
+            padding-left: 1.5rem;
+        }
+
+        .item-list li {
+            width: fit-content;
+            margin: 0.3rem 0;
+            padding: 0.2rem 0.45rem;
+            border-radius: 4px;
+        }
+
+        .item-list li:first-child {
+            color: #1e3a8a;
+            background: #dbeafe;
+            font-weight: 700;
+        }
+
+        .item-list li:nth-child(even) {
+            background: #f1f5f9;
+        }
+
+        .item-list li:last-child {
+            text-decoration: underline;
+            text-decoration-color: #16a34a;
+            text-decoration-thickness: 2px;
+        }
+
+        .check-row {
+            display: flex;
+            align-items: center;
+            gap: 0.55rem;
+            width: fit-content;
+            margin: 0.5rem 0;
+        }
+
+        .check-row input {
+            width: 1.1rem;
+            height: 1.1rem;
+            accent-color: #2563eb;
+        }
+
+        .check-row input:checked + label {
+            color: #15803d;
+            font-weight: 700;
+            text-decoration: line-through;
+        }
+
+        .email-input {
+            width: min(100%, 360px);
+            padding: 0.65rem;
+            border: 2px solid #94a3b8;
+            border-radius: 6px;
+            font: inherit;
+        }
+
+        .email-input:focus {
+            border-color: #2563eb;
+        }
+
+        .email-input:valid {
+            border-color: #16a34a;
+        }
+
+        .email-input:invalid:not(:placeholder-shown) {
+            border-color: #dc2626;
+        }
+
+        .disabled-button {
+            padding: 0.6rem 0.9rem;
+            border: 0;
+            border-radius: 6px;
+            color: #475569;
+            background: #cbd5e1;
+            cursor: not-allowed;
+        }
+
+        .disabled-button:disabled {
+            opacity: 0.65;
+        }
+
+        code {
+            padding: 0.08rem 0.3rem;
+            border-radius: 4px;
+            color: #1e3a8a;
+            background: #eff6ff;
+        }
+
+        .note {
+            color: #475569;
+            font-size: 0.92rem;
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <header class="intro">
+            <h1>CSS Pseudo-Classes</h1>
+            <p>A pseudo-class selects an element in a particular state, without adding another class in HTML.</p>
+            <p>Try hovering, clicking, tabbing with your keyboard, checking the box, and entering an email.</p>
+        </header>
+
+        <section class="demo-card">
+            <h2>Interaction states</h2>
+            <button class="demo-button" type="button">Hover, click, or tab to me</button>
+            <p><code>:hover</code> when pointed at · <code>:active</code> while pressed · <code>:focus-visible</code> when keyboard-focused.</p>
+        </section>
+
+        <section class="demo-card">
+            <h2>Link states</h2>
+            <nav class="demo-links" aria-label="Pseudo-class examples">
+                <a href="#link-target">Jump to the section</a>
+                <a href="https://example.com/">Visit example.com</a>
+            </nav>
+            <p><code>:link</code> is an unvisited link · <code>:visited</code> is a visited link · hover or press either link to see the other states.</p>
+            <p id="link-target" class="note">You reached the in-page link target.</p>
+        </section>
+
+        <section class="demo-card">
+            <h2>Position in a list</h2>
+            <ul class="item-list">
+                <li><code>:first-child</code> highlights the first item</li>
+                <li><code>:nth-child(even)</code> highlights even items</li>
+                <li>A regular list item</li>
+                <li><code>:nth-child(even)</code> also highlights this one</li>
+                <li><code>:last-child</code> styles the final item</li>
+            </ul>
+        </section>
+
+        <section class="demo-card">
+            <h2>Form states</h2>
+            <div class="check-row">
+                <input id="task-done" type="checkbox">
+                <label for="task-done">Check me (:checked)</label>
+            </div>
+            <div class="check-row">
+                <input id="task-disabled" type="checkbox" disabled>
+                <label for="task-disabled">Disabled checkbox (:disabled)</label>
+            </div>
+            <div>
+                <label for="email">Email (:focus, :valid, :invalid)</label><br>
+                <input class="email-input" id="email" type="email" placeholder="Try an email address" required>
+            </div>
+            <p><button class="disabled-button" type="button" disabled>Disabled button (:disabled)</button></p>
+            <p class="note">The email border turns green for a valid address, red for invalid text, and blue while focused.</p>
+        </section>
+    </main>
+</body>
+</html>
