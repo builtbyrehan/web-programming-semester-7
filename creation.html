@@ -1,0 +1,57 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dynamic List</title>
+</head>
+<body>
+
+    <h1>My List</h1>
+
+    <input type="text" id="item" placeholder="Enter an item">
+
+    <button onclick="addItem()">Add Item</button>
+
+    <ul id="list">
+
+    </ul>
+
+
+
+    <div class="box box1 box2">
+
+    </div>
+
+
+    <!-- <li></li> -->
+
+    <script>
+
+        const div = document.querySelector(".box1");
+        console.log(div.classList);
+ 
+
+        function addItem() {
+
+            const box = document.getElementById("item");
+            const text = box.value.trim();
+
+            console.log(text);
+
+            if (text === "") {
+                return;
+            }
+
+            const li = document.createElement("li");
+
+            li.textContent = text;
+
+            document.getElementById("list").appendChild(li);
+            
+
+            box.value = "";
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,50 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>DOM Traversal</title>
+</head>
+<body>
+
+    <h1>DOM Traversal</h1>
+
+    <div id="parent">
+
+        <h2 id="first">First Child</h2> 
+
+        <p id="second">Second Child</p> 
+
+        <p id="third">Third Child</p>
+
+    </div>
+
+    <script>
+
+        // Select an element
+        const second = document.getElementById("second"); // paragraph
+
+        // 1. PARENT
+        console.log("Parent:", second.parentElement);
+
+        // 2. FIRST CHILD
+        console.log("First Child:", second.parentElement.firstElementChild);
+
+        // 3. LAST CHILD
+        console.log("Last Child:", second.parentElement.lastElementChild);
+
+        // 4. NEXT SIBLING
+        console.log("Next Sibling:", second.nextElementSibling);
+
+        // 5. PREVIOUS SIBLING
+        console.log("Previous Sibling:", second.previousElementSibling);
+
+        // 6. ALL CHILDREN
+        console.log("All Children:", second.parentElement.children);
+
+        // 7. CHILD COUNT
+        console.log("Number of Children:", second.parentElement.childElementCount);
+
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Simple DOM Example</title>
+</head>
+<body>
+  <h1>Hello, World!</h1>
+  <p id="notice">No notices today.</p>
+  <button onclick="changeText()">Click Me</button>
+
+    <!-- <div class="parent">
+
+    </div> -->
+
+
+  <div id="parent">
+    <p>Jawaria is so hardworking aspirant...</p>
+    <div id = "child">
+        <p>She will achieve her dream house, money and all she wants...</p>
+        <div id="grand-child">
+            hello world
+        </div>
+    </div>
+  </div>
+
+  <script>
+    const parent = document.getElementById("parent");
+    console.log("result of parent.innerHTML",parent.innerHTML);
+    console.log("result of parent.textContent",parent.textContent);
+    function changeText() {
+      // Find the paragraph in the DOM and update its text
+      const el = document.getElementById("notice");
+      el.textContent = "You just updated the DOM!";
+      el.style.color = "blue";
+    }
+
+
+
+  </script>
+</body>
+</html>
