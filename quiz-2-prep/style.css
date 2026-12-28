@@ -1,0 +1,103 @@
+* {
+    padding:0;
+    margin: 0;
+    font-family:'Arial', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+
+}
+body {
+    padding-top: 50px;
+    position: relative;
+    background-color: lightblue;
+}
+h1 {
+     text-align: center;
+    letter-spacing: 5px;
+     
+
+    /* display: flex;
+    align-items: center;
+    justify-content: center; */
+}
+h1,h2 {
+    color: red;
+}
+.nav {
+    position: fixed;
+    top:0;
+    height: 50px;
+    width: 100vw;
+    background-color: navy;
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+}
+a {
+    color: white;
+    text-decoration: none;
+
+}
+a:hover {
+    color: red;
+}
+
+p a {
+    color: brown;
+}
+
+.notice {
+    border-left: 2px solid black;
+    padding-left: 10px;
+}
+
+.container {
+    border: 2px solid black;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 800px;
+}
+.container > :nth-child(1) {
+    position: relative;
+    border: 2px solid green;
+}
+
+.badge {
+    background-color: blue;
+    color: white;
+    position: absolute;
+    top:-10%;
+    right:0;
+}
+.card {
+    border: 2px solid red;
+}
+.card {
+    height: 100px;
+    width: 100px;
+}
+img {
+    height: 200px;
+    width: 150px;
+}
+.gallery {
+
+    background-color: lightcoral;
+    border: 2px solid black;
+}
+
+.gallery {
+    width: 100vw;
+    margin: 0 auto;   /* centres the div */
+}
+
+.gallery .item {
+    border: 2px solid black;
+    display: inline-block;
+}
+
+.gallery img {
+    
+    width: 200px;
+    height: 150px;
+    margin: 10px;     /* 200 + 10 + 10 = 220px each, so 3 fit in 660px */
+}
