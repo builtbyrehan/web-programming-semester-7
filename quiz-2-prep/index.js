@@ -21,3 +21,18 @@
       img.style.transform = "scale(1)";
     });
   });
+
+
+
+
+
+const card = document.getElementById("card");
+card.style.color = "blue";
+card.style.backgroundColor = "red";
+card.style.textAlign = "center";
+
+
+document.querySelectorAll("div img").forEach(function(img) {
+    img.style.width="120px";
+    img.style.height="100px";
+});
